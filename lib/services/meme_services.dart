@@ -1,6 +1,5 @@
 
 import 'dart:convert';
-
 import 'package:flutter/material.dart';
 import 'package:meme_app/models/meme_model.dart';
 import 'package:http/http.dart' as http;
@@ -10,9 +9,9 @@ class MemeService {
     final url = Uri.parse('https://meme-api.com/gimme/wholesomememes/50');
 
     try{
-      final responce = await http.get(url);
-      if(responce.statusCode == 200) {
-        final data = json.decode(responce.body);
+      final response = await http.get(url);
+      if(response.statusCode == 200) {
+        final data = json.decode(response.body);
         final memes = (data['memes'] as List).map((meme) => Meme.fromJson(meme)).toList();
         return memes;
       } else{
@@ -20,7 +19,7 @@ class MemeService {
       }
     } catch (e) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Error to load memes')),
+        SnackBar(content: Text('Error to load memes: $e')),
       );
 
       return null;
